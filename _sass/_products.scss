@@ -1,0 +1,161 @@
+/**
+ * Products page — responsive grid of product cards.
+ */
+
+/* Widen the content wrapper just for the products page (see _layouts/products.html). */
+.wrapper--wide {
+    max-width: 1120px;
+}
+
+/* Hero */
+.products-hero {
+    margin: 0 auto $spacing-unit * 1.25;
+    max-width: 640px;
+    text-align: center;
+}
+
+.products-title {
+    font-size: 44px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    line-height: 1.05;
+    margin-bottom: 12px;
+
+    @include media-query($on-laptop) { font-size: 38px; }
+    @include media-query($on-palm)   { font-size: 32px; }
+}
+
+.products-subtitle {
+    color: $grey-color;
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Grid: 3 -> 2 -> 1 columns */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 0 auto;
+
+    @include media-query($on-laptop) { grid-template-columns: repeat(2, 1fr); }
+    @include media-query($on-palm)   { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* Card */
+.product-card {
+    --product-color: #315a78;
+
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #e0e7eb;
+    border-radius: 14px;
+    padding: 22px;
+    color: $text-color;
+    box-shadow: 0 2px 8px rgba(36, 59, 83, 0.05);
+    text-decoration: none;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+
+    /* The card is a whole-card link: stop the blanket anchor underline on hover. */
+    &:hover {
+        transform: translateY(-4px);
+        border-color: #c6d6e0;
+        box-shadow: 0 14px 34px rgba(36, 59, 83, 0.16);
+        text-decoration: none;
+    }
+
+    /* On hover, only the name and the "Visit" CTA are underlined. */
+    &:hover .product-name,
+    &:hover .product-cta {
+        text-decoration: underline;
+    }
+}
+
+/* Logo tile (holds either the real logo or the generated initials tile) */
+.product-logo {
+    align-items: center;
+    display: flex;
+    height: 104px;
+    justify-content: center;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #f7fafb, #eef3f6);
+    border: 1px solid #eef2f4;
+    border-radius: 12px;
+
+    img {
+        max-height: 84px;
+        max-width: 84px;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        border-radius: 6px;
+    }
+}
+
+.product-initials {
+    background: var(--product-color);
+    border-radius: 18px;
+    box-shadow: inset 0 -12px 26px rgba(0, 0, 0, 0.14);
+    color: #fff;
+    font-size: 42px;
+    font-weight: 800;
+    height: 74px;
+    line-height: 74px;
+    text-align: center;
+    width: 74px;
+}
+
+/* Body */
+.product-name {
+    color: $highlight-color;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+}
+
+.product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 20px;
+    margin-bottom: 12px;
+}
+
+.product-tag {
+    background: #eef2f5;
+    border-radius: 999px;
+    color: #52728a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    text-transform: uppercase;
+}
+
+.product-desc {
+    color: #52616f;
+    flex: 1;
+    font-size: 15.5px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+}
+
+.product-cta {
+    align-items: center;
+    color: $brand-color;
+    display: inline-flex;
+    font-size: 15px;
+    font-weight: 700;
+
+    .arrow {
+        margin-left: 2px;
+        transition: transform 160ms ease;
+    }
+}
+
+.product-card:hover .product-cta .arrow {
+    transform: translateX(4px);
+}

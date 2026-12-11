@@ -1,0 +1,80 @@
+# ============================================================================
+# PRODUCTIONS — the single source of truth for the /products/ page.
+# ============================================================================
+#
+# HOW TO ADD A NEW PRODUCT (for you, or for a coding agent):
+#
+#   1. Copy one of the blocks below.
+#   2. Fill in the required fields:
+#        name        Human name, e.g. "OpenMe"
+#        slug        short id, lowercase, no spaces (used for file names)
+#        description ~1-2 sentences. Keep it under ~3 lines on screen.
+#        url         the page / repository to link from the card
+#   3. (Optional) `image` -> path to a square logo inside /assets/products/
+#        e.g.  /assets/products/myproduct.png
+#   4. (Optional) `color` -> a hex color used for the initials tile when there
+#        is no image. If omitted, a brand blue is used.
+#   5. (Optional) `tags`  -> short chips, e.g. [iOS, Open source]
+#   6. Save. The card appears on /products/ automatically.
+#
+# ORDER: the order of the blocks here is the order the cards are shown.
+#
+# No logo? That's fine — leave `image` out and the card renders a clean
+# colored tile with the product's first letter. Nothing breaks.
+# ============================================================================
+
+- name: caur
+  slug: caur
+  description: Turns reviewed PKGBUILDs into signed Arch binary repositories — managed in Git, built by GitHub Actions, and published through GitHub Pages.
+  url: https://merlos.org/caur
+  image: /assets/products/caur.svg
+  tags: [Arch Linux, Rust, CLI]
+
+- name: OpenMe
+  slug: openme
+  description: Single Packet Authentication — one encrypted UDP packet opens a firewall port for a specific client for 30 seconds. Native apps for iOS, Android, macOS and Windows.
+  url: https://openme.merlos.org
+  image: /assets/products/openme.png
+  tags: [Security, Networking, Multi-platform]
+
+- name: AgentHub
+  slug: agenthub
+  description: Local-first AI infrastructure — one isolated, OpenAI-compatible gateway that connects your desktop tools to cloud and local models.
+  url: https://merlos.org/agenthub
+  image: /assets/products/agenthub.svg
+  tags: [AI, LLMs, Gateway]
+
+- name: Flashi
+  slug: flashi
+  description: Playful language-learning flashcard web app whose vocabulary, translations, pictograms and audio were generated with AI.
+  url: https://github.com/merlos/flashi
+  color: "#6546d7"
+  tags: [Language learning, Web app, AI]
+
+- name: Lacrado
+  slug: lacrado
+  description: Zero-knowledge web app to share self-destroying messages — encrypted in your browser and auto-deleted after a view limit or an expiry date.
+  url: https://github.com/merlos/lacrado
+  image: /assets/products/lacrado.png
+  tags: [Security, Messaging, Web]
+
+- name: Open GPX Tracker
+  slug: open-gpx-tracker
+  description: Free, open-source iOS GPS tracker that records your path and exports it to GPX — perfect for adding data to OpenStreetMap.
+  url: https://merlos.org/iOS-Open-GPX-Tracker/
+  image: /assets/products/open-gpx-tracker.png
+  tags: [iOS, GPS, Open source]
+
+- name: OpenPing
+  slug: openping
+  description: iOS app to ping (ICMP) a domain or IP to check if the internet is down, a host is up, or a host on another subnet is reachable.
+  url: https://github.com/merlos/OpenPing
+  image: /assets/products/openping.svg
+  tags: [iOS, Networking, Utilities]
+
+- name: Qued
+  slug: qued
+  description: A terminal editor with automatically saved AI edits and inline Keep/Undo review — AI help without giving up control.
+  url: https://merlos.org/qued
+  image: /assets/products/qued.svg
+  tags: [Terminal, AI, Editor]

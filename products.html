@@ -1,0 +1,45 @@
+---
+layout: products
+title: Products
+description: Apps, tools and open-source web services that I have designed and built.
+permalink: /products/
+image: /assets/logo8.png
+---
+
+<header class="products-hero">
+  <h1 class="products-title">Things I've built</h1>
+  <p class="products-subtitle">Apps, tools and open-source web services that I have designed and built.</p>
+</header>
+
+<div class="products-grid">
+  {% for p in site.data.products %}
+  <a class="product-card"
+     href="{{ p.url }}"
+     target="_blank" rel="noopener"
+     {% if p.color %}style="--product-color: {{ p.color }};"{% endif %}>
+
+    <div class="product-logo">
+      {% if p.image %}
+      <img src="{{ p.image }}" alt="{{ p.name }} logo">
+      {% else %}
+      <span class="product-initials">{{ p.name | slice: 0 | upcase }}</span>
+      {% endif %}
+    </div>
+
+    <div class="product-body">
+      <h2 class="product-name">{{ p.name }}</h2>
+
+      {% if p.tags %}
+      <div class="product-tags">
+        {% for t in p.tags %}<span class="product-tag">{{ t }}</span>{% endfor %}
+      </div>
+      {% endif %}
+
+      <p class="product-desc">{{ p.description }}</p>
+
+      <span class="product-cta">Visit <span class="arrow">&rarr;</span></span>
+    </div>
+
+  </a>
+  {% endfor %}
+</div>
