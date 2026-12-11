@@ -241,3 +241,43 @@ pre {
     color: green;
   };
 }
+
+/* Home: outlined action buttons ("learn more about me", "things i have built") */
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin: 18px 0 0;
+}
+
+.btn-outline {
+  align-items: center;
+  background: transparent;
+  border: 1.5px solid #b9cbd7;
+  border-radius: 999px;
+  color: $brand-color;
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 11px 18px;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+
+  &:hover {
+    background: $brand-color;
+    border-color: $brand-color;
+    color: #fff;
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  &:visited {
+    color: $brand-color;
+  }
+
+  &:hover:visited,
+  &:active {
+    color: #fff;
+  }
+}
